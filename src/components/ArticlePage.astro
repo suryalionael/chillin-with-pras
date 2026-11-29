@@ -8,7 +8,7 @@ import { getArticleBySlug, getArticlesInSection } from '../lib/cms/build-content
 import { leadImage, sectionCover } from '../lib/site.mjs';
 import { findImage } from '../lib/images';
 import { siteOrigin } from '../lib/url.mjs';
-import { pickIntro } from '../lib/intro.ts';
+import { pickIntro, heroIndex } from '../lib/intro.ts';
 
 const { slug, section } = Astro.props;
 const article = await getArticleBySlug(slug!);
@@ -33,8 +33,8 @@ let bodyBlocks = picked.blocks;
 // Reading journey: title, metadata, then a large photograph. The entry's first
 // photograph becomes the hero when it appears near the top of the story; a
 // photograph the author placed much deeper stays where it was written.
-const firstImg = bodyBlocks.findIndex((b) => b.type === 'img');
-const hero = firstImg >= 0 && firstImg <= 8 ? bodyBlocks[firstImg] : null;
+const firstImg = heroIndex(article.source, bodyBlocks);
+const hero = firstImg >= 0 ? bodyBlocks[firstImg] : null;
 if (hero) bodyBlocks = bodyBlocks.filter((_, i) => i !== firstImg);
 const canonicalUrl = `${siteOrigin}${article.path}`;
 

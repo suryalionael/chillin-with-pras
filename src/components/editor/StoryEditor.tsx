@@ -521,6 +521,15 @@ export function StoryEditor({ storyId, initialDoc, initialRev, onSave, onTitleCh
     }
   }, [status, cancelSave, doc, title, subtitle, rev, onSave, storyId, applyBuildResult]);
 
+  // Preview's "Publish" button lands here with ?publish=1: publish once, then drop the flag.
+  const autoPublishedRef = useRef(false);
+  useEffect(() => {
+    if (autoPublishedRef.current || new URLSearchParams(location.search).get('publish') !== '1') return;
+    autoPublishedRef.current = true;
+    history.replaceState(null, '', location.pathname);
+    void handlePublish();
+  }, [handlePublish]);
+
   const handleConflictResolve = useCallback(async (useLocal: boolean) => {
     if (!showConflict) return;
     cancelSave();
