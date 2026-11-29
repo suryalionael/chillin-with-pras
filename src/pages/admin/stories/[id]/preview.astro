@@ -37,6 +37,10 @@ if (!story) Astro.response.status = 404;
       </>
     ) : (
       <div data-story-id={story.id} data-draft-rev={story.draftRev}>
+        <nav class="pv-bar container">
+          <a class="admin-btn admin-btn--quiet" href={`/admin/stories/${story.id}/edit/`}>← Back to editing</a>
+          <a class="admin-btn" href={`/admin/stories/${story.id}/edit/?publish=1`}>Publish</a>
+        </nav>
         <PreviewWrapper
           client:only="react"
           storyId={story.id}
@@ -47,6 +51,15 @@ if (!story) Astro.response.status = 404;
     )
   }
 </AdminLayout>
+
+<style>
+  .pv-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+  }
+</style>
 
 <style>
   .pv-title {
