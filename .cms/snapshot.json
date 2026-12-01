@@ -1,13 +1,13 @@
 {
-  "revision": 12,
-  "generatedAt": "2026-12-01T23:28:53.766Z",
+  "revision": 13,
+  "generatedAt": "2026-12-01T23:29:14.647Z",
   "stories": [
     {
       "id": "f1d9fdb1-10f6-43b1-b611-e60bc4953961",
       "section": "show",
       "slug": "homecoming",
       "publishedAt": "2026-12-01",
-      "pubUpdatedAt": "2026-12-01T23:28:53.542Z",
+      "pubUpdatedAt": "2026-12-01T23:29:14.418Z",
       "document": {
         "version": 1,
         "title": "Homecoming",
