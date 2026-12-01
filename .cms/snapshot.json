@@ -1,6 +1,89 @@
 {
-  "revision": 11,
-  "generatedAt": "2026-10-10T23:31:56.863Z",
-  "stories": [],
-  "images": {}
+  "revision": 12,
+  "generatedAt": "2026-12-01T23:28:53.766Z",
+  "stories": [
+    {
+      "id": "f1d9fdb1-10f6-43b1-b611-e60bc4953961",
+      "section": "show",
+      "slug": "homecoming",
+      "publishedAt": "2026-12-01",
+      "pubUpdatedAt": "2026-12-01T23:28:53.542Z",
+      "document": {
+        "version": 1,
+        "title": "Homecoming",
+        "subtitle": "",
+        "dateline": "",
+        "featuredImageId": null,
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "style": "normal"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I’m back..! Returning from the analog world.. and after my good compadre has rejigged my website. It’s been a while since my last travel posting in August 2017."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "style": "normal"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "During this absence I got lazy and relied on Facebook to document life’s events and activities.. through short captions and uploaded photo images. Although not purely digital free.. I did make a vow in January 2023 to go analog and start recording events and thoughts through hand-written words on notebooks and journals. This has been a rewarding experience for me with a collection of completed Moleskine pocket-notebooks to show for."
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "imageId": "cb39078f-154f-4718-b19a-44e0c8c49c8a",
+                "alt": "IMG_5355",
+                "caption": "",
+                "decorative": false,
+                "size": "wide"
+              }
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "style": "normal"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Now that I have my blog revamped.. there is fresh motivation to update my online diary with essays and images from my random observations. My notebooks will still be scribbled on.. except now the entries will be used towards compiling ideas for the website."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "style": "normal"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Happy viewing…"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "images": {
+    "cb39078f-154f-4718-b19a-44e0c8c49c8a": {
+      "width": 1178,
+      "height": 1569
+    }
+  }
 }
