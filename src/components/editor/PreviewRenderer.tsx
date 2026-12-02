@@ -205,7 +205,7 @@ export function PreviewRenderer({ doc, title, subtitle, dateline, imageDims = {}
   // Subtitle box (lib/intro.ts, shared with the public page), then a photo
   // placed before any text is lifted into the hero slot (heroIndex).
   const { intro, hero, blocks } = useMemo(() => {
-    const picked = pickIntro('cms', subtitle, docToBlocks(doc), dateline);
+    const picked = pickIntro(subtitle, docToBlocks(doc), dateline);
     let body = picked.blocks;
     const firstImg = heroIndex('cms', body);
     const hero = firstImg >= 0 ? (body[firstImg] as CmsImageBlock) : null;

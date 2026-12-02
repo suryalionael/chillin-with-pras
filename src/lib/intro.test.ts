@@ -5,35 +5,27 @@ import { pickIntro, heroIndex } from './intro.ts';
 const p = (text: string, extra: Record<string, unknown> = {}) => ({ type: 'p', text, ...extra });
 const body = [p('Late summer.'), p('A heading', { subhead: true }), p('First paragraph.'), p('Second.')];
 
-test('pickIntro: an admin story with an empty Subtitle box keeps its first paragraph in the body', () => {
-  const r = pickIntro('cms', '', body, 'Late summer.');
+test('pickIntro: no subtitle means no intro, and the first paragraph stays in the body', () => {
+  const r = pickIntro('', body, 'Late summer.');
   assert.equal(r.intro, '');
   assert.deepEqual(r.blocks, body);
-  assert.equal(r.firstParagraph, 'First paragraph.');
+  assert.equal(r.firstParagraph, 'First paragraph.'); // still used for the meta description
 });
 
 test('pickIntro: whitespace-only subtitle counts as empty', () => {
-  assert.equal(pickIntro('cms', '   ', body, 'Late summer.').intro, '');
+  assert.equal(pickIntro('   ', body, 'Late summer.').intro, '');
 });
 
 test('pickIntro: a written subtitle is the intro and nothing leaves the body', () => {
-  for (const source of ['cms', 'legacy'] as const) {
-    const r = pickIntro(source, '  A subtitle ', body, 'Late summer.');
-    assert.equal(r.intro, 'A subtitle');
-    assert.deepEqual(r.blocks, body);
-  }
-});
-
-test('pickIntro: archived articles still use their first plain paragraph (skipping dateline and subheads)', () => {
-  const r = pickIntro('legacy', '', body, 'Late summer.');
-  assert.equal(r.intro, 'First paragraph.');
-  assert.deepEqual(r.blocks.map((b) => b.text), ['Late summer.', 'A heading', 'Second.']);
+  const r = pickIntro('  A subtitle ', body, 'Late summer.');
+  assert.equal(r.intro, 'A subtitle');
+  assert.deepEqual(r.blocks, body);
 });
 
 test('pickIntro: no paragraphs at all', () => {
-  const r = pickIntro('legacy', '', [{ type: 'img' }], '');
+  const r = pickIntro('', [{ type: 'img' }], '');
   assert.equal(r.intro, '');
-  assert.equal(r.blocks.length, 1);
+  assert.equal(r.firstParagraph, '');
 });
 
 const img = { type: 'img' };

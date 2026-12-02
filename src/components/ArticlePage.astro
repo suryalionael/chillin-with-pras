@@ -22,11 +22,9 @@ const idx = siblings.findIndex((a) => a.slug === article.slug);
 const prev = idx > 0 ? siblings[idx - 1] : null;
 const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
 
-// The italic intro under the title: the Subtitle box for stories written in
-// the admin (empty box = no intro, first paragraph stays in the body), the
-// first plain paragraph for archived articles. See lib/intro.ts, which the
-// admin Preview uses too.
-const picked = pickIntro(article.source, article.subtitle, article.blocks, article.dateline);
+// The italic intro under the title comes only from a subtitle; the first
+// paragraph always stays in the body. See lib/intro.ts (shared with Preview).
+const picked = pickIntro(article.subtitle, article.blocks, article.dateline);
 const introText = picked.intro;
 let bodyBlocks = picked.blocks;
 
