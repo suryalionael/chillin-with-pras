@@ -42,8 +42,10 @@ export interface ParagraphBlock {
   subhead?: boolean;
   /** CMS only: the same text with bold/italic/link formatting */
   inline?: Inline[];
-  /** CMS only: verse/quoted text in the article subtitle's italic typography */
+  /** verse/quoted text in the article subtitle's italic typography */
   poetry?: boolean;
+  /** legacy verse: a line that sits close to the next one (every line of a stanza but its last) */
+  tight?: boolean;
 }
 export interface LegacyImageBlock {
   type: 'img';
@@ -136,6 +138,8 @@ interface RawLegacyBlock {
   type: string;
   text?: string;
   subhead?: boolean;
+  poetry?: boolean;
+  tight?: boolean;
   file?: string;
   alt?: string;
 }
@@ -169,7 +173,7 @@ export function legacyArticles(site: RawSite): Article[] {
     blocks: a.blocks.map((b): ArticleBlock =>
       b.type === 'img'
         ? { type: 'img', file: b.file ?? '', alt: b.alt ?? '' }
-        : { type: 'p', text: b.text ?? '', ...(b.subhead ? { subhead: true } : {}) },
+        : { type: 'p', text: b.text ?? '', ...(b.subhead ? { subhead: true } : {}), ...(b.poetry ? { poetry: true } : {}), ...(b.tight ? { tight: true } : {}) },
     ),
   }));
 }
