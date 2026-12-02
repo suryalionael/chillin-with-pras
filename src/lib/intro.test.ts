@@ -29,12 +29,13 @@ test('pickIntro: no paragraphs at all', () => {
 });
 
 const img = { type: 'img' };
-test('heroIndex: admin stories only use a photo placed before any text', () => {
-  assert.equal(heroIndex('cms', [img, p('a')]), 0);
-  assert.equal(heroIndex('cms', [p('a'), p('b'), img]), -1); // Pras's case: photo after paragraph two stays put
-  assert.equal(heroIndex('cms', [p('a')]), -1);
+test('heroIndex: only a photo that is the very first block becomes the cover', () => {
+  assert.equal(heroIndex([img, p('a')]), 0);
+  assert.equal(heroIndex([p('a'), p('b'), img]), -1); // a photo after text stays where it was placed
+  assert.equal(heroIndex([p('a'), img]), -1);
+  assert.equal(heroIndex([]), -1);
 });
-test('heroIndex: archived articles keep using their first photo near the top', () => {
-  assert.equal(heroIndex('legacy', [p('a'), p('b'), img]), 2);
-  assert.equal(heroIndex('legacy', [...Array(9).fill(p('x')), img]), -1);
+test('heroIndex: a first photo that sat beside the text or opens a slideshow keeps its own layout', () => {
+  assert.equal(heroIndex([{ type: 'img', float: 'right' }, p('a')]), -1);
+  assert.equal(heroIndex([{ type: 'img', slider: true }, p('a')]), -1);
 });

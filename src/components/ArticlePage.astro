@@ -28,10 +28,9 @@ const picked = pickIntro(article.subtitle, article.blocks, article.dateline);
 const introText = picked.intro;
 let bodyBlocks = picked.blocks;
 
-// Reading journey: title, metadata, then a large photograph. The entry's first
-// photograph becomes the hero when it appears near the top of the story; a
-// photograph the author placed much deeper stays where it was written.
-const firstImg = heroIndex(article.source, bodyBlocks);
+// A photograph that opens the story is shown large under the title; any other
+// photograph stays exactly where it was placed (lib/intro.ts heroIndex).
+const firstImg = heroIndex(bodyBlocks);
 const hero = firstImg >= 0 ? bodyBlocks[firstImg] : null;
 if (hero) bodyBlocks = bodyBlocks.filter((_, i) => i !== firstImg);
 const canonicalUrl = `${siteOrigin}${article.path}`;

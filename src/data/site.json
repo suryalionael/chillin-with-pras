@@ -88,7 +88,8 @@
           "file": "image-1_2_med.jpeg",
           "alt": "image-1 copy",
           "w": "430",
-          "h": "160"
+          "h": "160",
+          "float": "right"
         },
         {
           "type": "p",
@@ -1166,11 +1167,6 @@
         },
         {
           "type": "p",
-          "text": "This browser cannot play the embedded video file.",
-          "style": ""
-        },
-        {
-          "type": "p",
           "text": "So there it was. My smidgin taste of this year's Beach Jazz Fest. Sad to say that I had not digested a larger helping of it, but there will still be next year. As I write this posting in my dining-room, the last few hours of the festival is winding down outside. Still, with Robert Michaels playing 'Classical Gas' through my Bose, I'm confident that jazz, in whatever form, is alive and swinging.",
           "style": ""
         },
@@ -1755,11 +1751,6 @@
           "style": ""
         },
         {
-          "type": "p",
-          "text": "This browser cannot play the embedded video file.",
-          "style": ""
-        },
-        {
           "type": "img",
           "file": "saung-angklung-udjo-2.jpeg",
           "alt": "saung-angklung-udjo-2",
@@ -1769,11 +1760,6 @@
         {
           "type": "p",
           "text": "Most impressive were the more mature performers, consisting of teenagers and adults obviously skilled in their art. They showcased the level of talent and coordination required for playing more complex pieces. Some soloist were receiving some admiring glances from fellow musicians as captured on video here…",
-          "style": ""
-        },
-        {
-          "type": "p",
-          "text": "This browser cannot play the embedded video file.",
           "style": ""
         },
         {
@@ -2170,11 +2156,6 @@
         },
         {
           "type": "p",
-          "text": "This browser cannot play the embedded video file.",
-          "style": ""
-        },
-        {
-          "type": "p",
           "text": "Our third day of the road trip was spent in Queretaro. Hometown to our host Alex, Queretaro had many monasteries and churches, with interiors and columns lined with gold, religious effigies and strange ornaments such as we see here..",
           "style": ""
         },
@@ -2341,11 +2322,6 @@
         {
           "type": "p",
           "text": "Meanwhile, on Fremont Street in downtown Las Vegas, the fantasy continues…",
-          "style": ""
-        },
-        {
-          "type": "p",
-          "text": "This browser cannot play the embedded video file.",
           "style": ""
         },
         {
@@ -3451,203 +3427,232 @@
           "file": "amsterdam.jpeg",
           "alt": "Amsterdam",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "bondi-nsw.jpeg",
           "alt": "Bondi NSW",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "brooklyn.jpeg",
           "alt": "Brooklyn",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "brugge-i.jpeg",
           "alt": "Brugge I",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "brugge-ii.jpeg",
           "alt": "Brugge II",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "central-station-luxembourg.jpeg",
           "alt": "Central Station, Luxembourg",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "chicago.jpeg",
           "alt": "Chicago",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "collingwood-on.jpeg",
           "alt": "Collingwood ON",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "delft.jpeg",
           "alt": "Delft",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "distillery-district.jpeg",
           "alt": "Distillery District",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "distillery-toronto.jpeg",
           "alt": "Distillery Toronto",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "fashion-district.jpeg",
           "alt": "Fashion District",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "high-line-ny.jpeg",
           "alt": "High Line, NY",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "high-line-nyc.jpeg",
           "alt": "High Line, NYC",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "klaten-java.jpeg",
           "alt": "Klaten Java",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "london.jpeg",
           "alt": "London",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "luxembourg.jpeg",
           "alt": "Luxembourg",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "madurodam.jpeg",
           "alt": "Madurodam",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "manhattan-ny.jpeg",
           "alt": "Manhattan, NY",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "ottawa.jpeg",
           "alt": "Ottawa",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "prague.jpeg",
           "alt": "Prague",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "quebec-city.jpeg",
           "alt": "Quebec City",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "rome-railway.jpeg",
           "alt": "Rome Railway",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "snow-valley-on.jpeg",
           "alt": "Snow Valley ON",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "sydney-nsw.jpeg",
           "alt": "Sydney NSW",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "union-stn-toronto.jpeg",
           "alt": "Union Stn Toronto",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "vienna.jpeg",
           "alt": "Vienna",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "volendam-netherlands.jpeg",
           "alt": "Volendam, Netherlands",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "img",
           "file": "wa-mozart-apt-vienna.jpeg",
           "alt": "WA Mozart apt Vienna",
           "w": "706",
-          "h": "600"
+          "h": "600",
+          "slider": true
         },
         {
           "type": "p",
@@ -4101,7 +4106,8 @@
           "file": "wieners_in_wien_med.jpeg",
           "alt": "Wieners in Wien",
           "w": "430",
-          "h": "215"
+          "h": "215",
+          "float": "left"
         },
         {
           "type": "p",

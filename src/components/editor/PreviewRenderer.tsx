@@ -207,7 +207,7 @@ export function PreviewRenderer({ doc, title, subtitle, dateline, imageDims = {}
   const { intro, hero, blocks } = useMemo(() => {
     const picked = pickIntro(subtitle, docToBlocks(doc), dateline);
     let body = picked.blocks;
-    const firstImg = heroIndex('cms', body);
+    const firstImg = heroIndex(body);
     const hero = firstImg >= 0 ? (body[firstImg] as CmsImageBlock) : null;
     if (hero) body = body.filter((_, i) => i !== firstImg);
     return { intro: picked.intro, hero, blocks: body };

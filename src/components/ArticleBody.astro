@@ -2,16 +2,13 @@
 import { renderSequence } from '../lib/render.mjs';
 import { parseEmbedUrl } from '../lib/content/embed-url.ts';
 import Figure from './Figure.astro';
+import Photo from './Photo.astro';
+import Slideshow from './Slideshow.astro';
 import InlineContent from './InlineContent.astro';
 import ProseList from './ProseList.astro';
 
 const { blocks, dateline = '' } = Astro.props;
 const seq = renderSequence(blocks, dateline);
-
-// Rhythm for single photographs: full-width, then inset right, full-width,
-// then inset left — so a long article never repeats the same shape twice.
-const tones = ['wide', 'inset-right', 'wide', 'inset-left'];
-let singles = 0;
 ---
 
 <div class="prose">
@@ -85,6 +82,25 @@ let singles = 0;
         );
       }
 
+      if (item.type === 'float') {
+        // sat beside the text on the old site: the paragraphs that follow wrap around it
+        return (
+          <div class="prose__text prose__float-anchor">
+            <div class={`prose__float prose__float--${item.side}`}>
+              <Photo file={item.file} alt={item.alt} sizes="(max-width: 640px) 92vw, 26rem" />
+            </div>
+          </div>
+        );
+      }
+
+      if (item.type === 'slider') {
+        return (
+          <div class="prose__figure">
+            <Slideshow files={item.files} />
+          </div>
+        );
+      }
+
       // figure
       // A CMS writer's own layout choice (the image's `size` attribute —
       // 'wide' or 'inset', set from the editor) takes priority for a single
@@ -96,7 +112,8 @@ let singles = 0;
       // always looked right in preview and was silently ignored on publish.
       let tone: string;
       if (item.variant === 'single') {
-        tone = item.isCms ? (item.files[0].size === 'inset' ? 'inset-right' : 'wide') : tones[singles++ % tones.length];
+        // old-site photos were all centred at full width; a CMS photo follows the writer's Standard/Wide choice
+        tone = item.isCms ? (item.files[0].size === 'inset' ? 'inset-right' : 'wide') : 'wide';
       } else {
         tone = 'wide';
       }
@@ -146,6 +163,38 @@ let singles = 0;
 
   .prose__figure {
     margin: 4.5rem 0 5rem;
+    clear: both;
+  }
+
+  /* A photo that sat beside the text on the old site (Sandvox floated it at
+     430 of its 706px column): it floats inside the reading column, so the
+     paragraphs after it wrap around it. The anchor has no height of its own. */
+  .prose__float-anchor {
+    height: 0;
+  }
+  .prose__float {
+    width: 61%;
+    margin-top: 0.4rem;
+  }
+  .prose__float--right {
+    float: right;
+    margin-left: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .prose__float--left {
+    float: left;
+    margin-right: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .prose__float :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .prose::after {
+    content: '';
+    display: block;
+    clear: both;
   }
 
   .subhead {
@@ -282,6 +331,18 @@ let singles = 0;
 
     .prose__figure {
       margin: 3rem 0 3.5rem;
+    }
+
+    /* too narrow to wrap text beside it: the photo sits on its own line */
+    .prose__float-anchor {
+      height: auto;
+    }
+    .prose__float,
+    .prose__float--right,
+    .prose__float--left {
+      float: none;
+      width: 100%;
+      margin: 0 0 1.5rem;
     }
   }
 </style>
