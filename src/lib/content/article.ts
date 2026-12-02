@@ -53,6 +53,10 @@ export interface LegacyImageBlock {
   /** filename under src/assets/images */
   file: string;
   alt: string;
+  /** sat beside the text on the old site (text wraps around it) */
+  float?: 'left' | 'right';
+  /** one of a run of photos the old site showed as a fading slideshow */
+  slider?: boolean;
 }
 export interface CmsImageBlock {
   type: 'img';
@@ -140,6 +144,8 @@ interface RawLegacyBlock {
   subhead?: boolean;
   poetry?: boolean;
   tight?: boolean;
+  float?: 'left' | 'right';
+  slider?: boolean;
   file?: string;
   alt?: string;
 }
@@ -172,7 +178,7 @@ export function legacyArticles(site: RawSite): Article[] {
     featuredImageId: null,
     blocks: a.blocks.map((b): ArticleBlock =>
       b.type === 'img'
-        ? { type: 'img', file: b.file ?? '', alt: b.alt ?? '' }
+        ? { type: 'img', file: b.file ?? '', alt: b.alt ?? '', ...(b.float ? { float: b.float } : {}), ...(b.slider ? { slider: true } : {}) }
         : { type: 'p', text: b.text ?? '', ...(b.subhead ? { subhead: true } : {}), ...(b.poetry ? { poetry: true } : {}), ...(b.tight ? { tight: true } : {}) },
     ),
   }));

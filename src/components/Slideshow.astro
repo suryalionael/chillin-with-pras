@@ -1,0 +1,119 @@
+---
+// A run of photographs shown one at a time, the way the old site showed them
+// (Sandvox's Nivo slider on "Windows to the World"): fade 1s, advance every 5s,
+// dots to jump, arrow keys, pause while hovered. With prefers-reduced-motion
+// it doesn't play by itself and switches without fading.
+import Photo from './Photo.astro';
+import { ratio } from '../lib/images';
+
+const { files } = Astro.props;
+const ar = ratio(files[0].file).toFixed(4);
+---
+
+<figure class="slideshow" data-slideshow style={`--ar:${ar}`}>
+  <div class="slideshow__stage" tabindex="0" aria-roledescription="carousel" aria-label="Photographs, one at a time. Use the arrow keys or the dots to change photo.">
+    {files.map((f, i) => (
+      <div class:list={['slideshow__slide', i === 0 && 'is-active']} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <Photo file={f.file} alt={f.alt} sizes="(max-width: 1400px) 92vw, 1300px" />
+      </div>
+    ))}
+  </div>
+  <div class="slideshow__dots">
+    {files.map((f, i) => (
+      <button type="button" class:list={['slideshow__dot', i === 0 && 'is-active']} aria-label={`Photo ${i + 1} of ${files.length}: ${f.alt}`} aria-current={i === 0 ? 'true' : 'false'} />
+    ))}
+  </div>
+</figure>
+
+<style>
+  .slideshow {
+    margin: 0 auto;
+    width: min(100%, calc(var(--ar) * 82vh));
+  }
+  .slideshow__stage {
+    position: relative;
+    aspect-ratio: var(--ar);
+    outline-offset: 4px;
+  }
+  .slideshow__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .slideshow__slide.is-active {
+    opacity: 1;
+  }
+  .slideshow__slide :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slideshow__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+  }
+  .slideshow__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0;
+    border: 1px solid var(--ink-soft);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slideshow__dot.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slideshow__slide {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const root of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slideshow__slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.slideshow__dot')];
+    const stage = root.querySelector<HTMLElement>('.slideshow__stage')!;
+    let current = 0;
+    let timer: number | undefined;
+
+    const show = (n: number) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === current);
+        s.setAttribute('aria-hidden', String(i !== current));
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === current);
+        d.setAttribute('aria-current', String(i === current));
+      });
+      // load the next photo ahead of its turn
+      slides[(current + 1) % slides.length].querySelector('img')?.setAttribute('loading', 'eager');
+    };
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!reduce) timer = window.setInterval(() => show(current + 1), 5000);
+    };
+
+    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(current + 1); start(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(current - 1); start(); e.preventDefault(); }
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    start();
+  }
+</script>

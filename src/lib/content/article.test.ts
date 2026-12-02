@@ -31,7 +31,7 @@ test('legacy articles convert without changing any content', () => {
     assert.equal(a.blocks.length, raw.blocks.length);
     raw.blocks.forEach((rb, j) => {
       const b = a.blocks[j]!;
-      if (rb.type === 'img') assert.deepEqual(b, { type: 'img', file: rb.file, alt: rb.alt ?? '' });
+      if (rb.type === 'img') assert.deepEqual(b, { type: 'img', file: rb.file, alt: rb.alt ?? '', ...(rb.float ? { float: rb.float } : {}), ...(rb.slider ? { slider: true } : {}) });
       else assert.deepEqual([b.type, (b as { text: string }).text, (b as { subhead?: boolean }).subhead === true], ['p', rb.text, rb.subhead === true]);
     });
   });

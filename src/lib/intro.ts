@@ -36,11 +36,12 @@ export function pickIntro<B extends IntroBlock>(
 }
 
 /**
- * Index of the photo shown big under the title (-1 for none). Archived
- * articles use their first photo near the top; admin stories only use a photo
- * placed before any text, so a photo after paragraph two stays where it was put.
+ * Index of the photo shown big under the title (-1 for none): only a photo
+ * that is the very first block, which is exactly where the old site showed it
+ * too. A photo anywhere else stays where it was placed. Photos that sat beside
+ * the text or belong to a slideshow keep their own layout.
  */
-export function heroIndex(source: 'legacy' | 'cms', blocks: { type: string }[]): number {
-  const i = blocks.findIndex((b) => b.type === 'img');
-  return i >= 0 && i <= (source === 'cms' ? 0 : 8) ? i : -1;
+export function heroIndex(blocks: { type: string; float?: string; slider?: boolean }[]): number {
+  const b = blocks[0];
+  return b && b.type === 'img' && !b.float && !b.slider ? 0 : -1;
 }

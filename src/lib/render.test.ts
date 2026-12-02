@@ -88,3 +88,17 @@ test('renderSequence: verse lines keep their poetry and tight flags', () => {
   assert.equal(a.tight, true);
   assert.equal(b.tight, false);
 });
+
+test('renderSequence: an old-site photo that sat beside the text stays on its own, as a float', () => {
+  const seq = renderSequence([{ type: 'img', file: 'a.jpg', alt: 'A', float: 'right' }, { type: 'img', file: 'b.jpg', alt: 'B' }, { type: 'p', text: 'x' }]);
+  assert.deepEqual(seq[0], { type: 'float', file: 'a.jpg', alt: 'A', side: 'right' });
+  assert.equal(seq[1].type, 'figure');
+  assert.equal(seq[1].files.length, 1);
+});
+
+test('renderSequence: a run of slideshow photos becomes one slider, with no cap on its length', () => {
+  const run = Array.from({ length: 29 }, (_, i) => ({ type: 'img', file: `w${i}.jpg`, alt: `W${i}`, slider: true }));
+  const seq = renderSequence([{ type: 'p', text: 'intro' }, ...run, { type: 'p', text: 'poem' }]);
+  assert.deepEqual(seq.map((s) => s.type), ['paragraph', 'slider', 'paragraph']);
+  assert.equal(seq[1].files.length, 29);
+});
