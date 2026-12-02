@@ -81,3 +81,10 @@ test('renderSequence: a CMS image keeps its real width/height so Figure.astro do
   const [without] = renderSequence([cmsImg()]);
   assert.equal('width' in without.files[0], false);
 });
+
+test('renderSequence: verse lines keep their poetry and tight flags', () => {
+  const [a, b] = renderSequence([{ type: 'p', text: 'Draw the blinds', poetry: true, tight: true }, { type: 'p', text: 'That you preciously guard.', poetry: true }]);
+  assert.equal(a.poetry, true);
+  assert.equal(a.tight, true);
+  assert.equal(b.tight, false);
+});

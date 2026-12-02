@@ -31,7 +31,7 @@ let singles = 0;
           }
           return <h2 class="prose__text subhead">{item.text}</h2>;
         }
-        const pClass = item.poetry ? 'prose__text prose__p prose__poetry' : 'prose__text prose__p';
+        const pClass = item.poetry ? `prose__text prose__p prose__poetry${item.tight ? ' prose__poetry--tight' : ''}` : 'prose__text prose__p';
         if (item.inline) {
           return <p class={pClass}><InlineContent inline={item.inline} /></p>;
         }
@@ -138,6 +138,10 @@ let singles = 0;
     font-size: var(--fs-lead);
     line-height: 1.65;
     color: var(--ink-soft);
+  }
+  /* lines within a stanza sit together; the stanza's last line keeps the normal gap */
+  .prose__poetry--tight {
+    margin-bottom: 0;
   }
 
   .prose__figure {
